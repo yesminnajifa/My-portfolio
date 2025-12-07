@@ -41,7 +41,7 @@ class ReviewController extends Controller
         $validated = $request->validated();
 
         if ($request->hasfile('image')) {
-            $get_file = $request->file('image')->store('images/reviewers');
+            $get_file = $request->file('image')->store('images/reviewers', 'public');
             $validated['image'] = $get_file;
         }
 
@@ -74,9 +74,9 @@ class ReviewController extends Controller
 
         if ($request->hasfile('image')) {
             if ($review->image != null) {
-                Storage::delete($review->image);
+                Storage::disk('public')->delete($review->image);
             }
-            $get_new_file = $request->file('image')->store('images/reviewers');
+            $get_new_file = $request->file('image')->store('images/reviewers', 'public');
             $validated['image'] = $get_new_file;
         }
 
@@ -94,7 +94,7 @@ class ReviewController extends Controller
     public function destroy(Review $review)
     {
         if ($review->image != null) {
-            Storage::delete($review->image);
+            Storage::disk('public')->delete($review->image);
         }
         $review->delete();
 

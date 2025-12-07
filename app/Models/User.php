@@ -53,13 +53,17 @@ class User extends Authenticatable
     {
         parent::boot();
         static::updating(function ($user) {
-            if ($user->isDirty('profile_pic') && !is_null($user->profile_pic)) {
-                Storage::delete($user->profile_pic);
+            // Delete the old image, not the freshly assigned one
+            if ($user->isDirty('profile_pic')) {
+                $old = $user->getOriginal('profile_pic');
+                if (!is_null($old)) {
+                    Storage::disk('public')->delete($old);
+                }
             }
         });
         static::deleting(function ($user) {
             if (!is_null($user->profile_pic)) {
-                Storage::delete($user->profile_pic);
+                Storage::disk('public')->delete($user->profile_pic);
             }
         });
     }

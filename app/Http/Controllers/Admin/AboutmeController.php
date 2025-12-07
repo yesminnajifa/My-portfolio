@@ -29,17 +29,30 @@ class AboutmeController extends Controller
         return view('admin.aboutme.index', compact('user'));
     }
 
-    public function update(UpdateUserInfoRequest $request, User $user)
-    {
-        $validated = $request->validated();
+   public function update(UpdateUserInfoRequest $request, User $user)
+{
+    $validated = $request->validated();
 
-        if ($request->hasfile('image')) {
-            $get_new_file = $request->file('image')->store('images');
-            $validated['profile_pic'] = $get_new_file;
+    if ($request->hasFile('image')) {
+
+        // Create folder "public/user" if not exists
+        if (!file_exists(public_path('user'))) {
+            mkdir(public_path('user'), 0777, true);
         }
 
-        $user->update($validated);
+        // Generate unique file name
+        $fileName = time() . '.' . $request->image->getClientOriginalExtension();
 
-        return to_route('admin.aboutme.index')->with('message', 'Data Updated');
+        // Move file to public/user
+        $request->image->move(public_path('user'), $fileName);
+
+        // Save path in database
+        $validated['profile_pic'] = 'user/' . $fileName;
     }
+
+    $user->update($validated);
+
+    return to_route('admin.aboutme.index')->with('message', 'Data Updated');
+}
+
 }

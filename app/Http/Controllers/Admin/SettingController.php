@@ -34,9 +34,9 @@ class SettingController extends Controller
 
         if($request->hasfile('image')){
             if($setting->about_photo != null){
-                Storage::delete($setting->about_photo);
+                Storage::disk('public')->delete($setting->about_photo);
             }
-            $get_new_file = $request->file('image')->store('images');
+            $get_new_file = $request->file('image')->store('images', 'public');
             $setting->about_photo = $get_new_file;
         }
         

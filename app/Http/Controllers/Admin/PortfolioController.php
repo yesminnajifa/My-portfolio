@@ -44,7 +44,7 @@ class PortfolioController extends Controller
         $validated = $request->validated();
 
         if ($request->hasfile('image')) {
-            $get_file = $request->file('image')->store('images/portfolios');
+            $get_file = $request->file('image')->store('images/portfolios', 'public');
             $validated['image'] = $get_file;
         }
 
@@ -79,8 +79,8 @@ class PortfolioController extends Controller
         $validated = $request->validated();
 
         if ($request->hasfile('image')) {
-            Storage::delete($portfolio->image);
-            $get_file = $request->file('image')->store('images/portfolios');
+            Storage::disk('public')->delete($portfolio->image);
+            $get_file = $request->file('image')->store('images/portfolios', 'public');
             $validated['image'] = $get_file;
         }
 
@@ -98,7 +98,7 @@ class PortfolioController extends Controller
     public function destroy(Portfolio $portfolio)
     {
         if ($portfolio->image != null) {
-            Storage::delete($portfolio->image);
+            Storage::disk('public')->delete($portfolio->image);
         }
         $portfolio->delete();
         return back()->with('message', 'Portfolio Deleted');

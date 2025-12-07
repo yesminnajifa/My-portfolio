@@ -26,7 +26,8 @@
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-lg-5 px-5 pl-lg-0 pb-5 pb-lg-0">
-                    <img class="img-fluid w-100 rounded-circle shadow-sm" src="{{ asset("storage/$user?->profile_pic") }}" alt="">
+                    <img class="img-fluid w-100 rounded-circle shadow-sm" src="{{ asset($user->profile_pic) }}" alt="">
+                    {{-- src="{{ asset('storage/' . ($portfolio->image ?? '')) }}" --}}
                 </div>
                 <div class="col-lg-7 text-center text-lg-left">
                     <h3 class="text-white font-weight-normal mb-3">I'm</h3>
@@ -57,7 +58,7 @@
             </div>
             <div class="row align-items-center">
                 <div class="col-lg-5 pb-4 pb-lg-0">
-                    <img class="img-fluid rounded w-100" src="{{ asset("storage/$setting->about_photo") }}" alt="">
+                    <img class="img-fluid rounded w-100" src="{{ asset('storage/' . ($setting->about_photo ?? '')) }}" alt="">
                 </div>
                 <div class="col-lg-7">
                     <h3 class="mb-4">{{ $setting->about_title }}</h3>
@@ -194,9 +195,9 @@
                 @foreach ($portfolios as $portfolio)
                 <div class="col-lg-4 col-md-6 mb-4 portfolio-item {{$portfolio->category->name }}">
                     <div class="position-relative overflow-hidden mb-2">
-                        <img class="img-fluid rounded w-100" src="{{ asset("storage/$portfolio->image") }}" alt="">
+                        <img class="img-fluid rounded w-100" src="{{ asset('storage/' . ($portfolio->image ?? '')) }}" alt="">
                         <div class="portfolio-btn bg-primary d-flex align-items-center justify-content-center">
-                            <a href="{{ asset("storage/$portfolio->image") }}" data-lightbox="portfolio">
+                            <a href="{{ asset('storage/' . ($portfolio->image ?? '')) }}" data-lightbox="portfolio">
                                 <i class="fa fa-plus text-white" style="font-size: 50px;"></i>
                             </a>
                             <a href="{{ $portfolio->project_url }}" data-lightbox="portfolio">
@@ -226,7 +227,7 @@
                         <div class="text-center">
                             <i class="fa fa-3x fa-quote-left text-primary mb-4"></i>
                             <h4 class="font-weight-light mb-4">{{ $review->description }}</h4>
-                            <img class="img-fluid rounded-circle mx-auto mb-3" src="{{ asset("storage/$review->image") }}" style="width: 80px; height: 80px;">
+                            <img class="img-fluid rounded-circle mx-auto mb-3" src="{{ asset('storage/' . ($review->image ?? '')) }}" style="width: 80px; height: 80px;">
                             <h5 class="font-weight-bold m-0">{{ $review->name }} </h5>
                             <span>{{ $review->job }}</span>
                         </div>
@@ -304,11 +305,11 @@
     <!-- Footer Start -->
     <div class="container-fluid bg-primary text-white mt-5 py-5 px-sm-3 px-md-5">
         <div class="container text-center py-5">
-            <div class="d-flex justify-content-center mb-4">
+            <!-- <div class="d-flex justify-content-center mb-4">
                 <a class="btn btn-light btn-social mr-2" href="{{ $setting->github_url }}"><i class="fab fa-github"></i></a>
                 <a class="btn btn-light btn-social mr-2" href="{{ $setting->fb_url }}"><i class="fab fa-facebook-f"></i></a>
                 <a class="btn btn-light btn-social mr-2" href="{{ $setting->linkedin_url }}"><i class="fab fa-linkedin-in"></i></a>
-            </div>
+            </div> -->
             <div class="d-flex justify-content-center mb-3">
                 <a class="text-white" href="#">Privacy</a>
                 <span class="px-3">|</span>
@@ -318,7 +319,7 @@
                 <span class="px-3">|</span>
                 <a class="text-white" href="#">Help</a>
             </div>
-            <p class="m-0">&copy; <a class="text-white font-weight-bold" href="#">Domain Name</a>. All Rights Reserved. Designed by <a class="text-white font-weight-bold" href="https://htmlcodex.com">HTML Codex</a>
+            <!-- <p class="m-0">&copy; <a class="text-white font-weight-bold" href="#">Domain Name</a>. All Rights Reserved. Designed by <a class="text-white font-weight-bold" href="https://htmlcodex.com">HTML Codex</a> -->
             </p>
         </div>
     </div>
